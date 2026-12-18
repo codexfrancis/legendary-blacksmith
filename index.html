@@ -1,0 +1,1080 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legendary Blacksmith</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  background: #211711;
+  color: #ffe5b5;
+  font-family: Georgia, serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+  touch-action: manipulation;
+}
+
+#game {
+  max-width: 450px;
+  margin: auto;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  background: #39291e;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.stats strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 5px;
+}
+
+#forge {
+  font-size: 90px;
+  padding: 30px 0;
+}
+
+#meter {
+  position: relative;
+  height: 35px;
+  background: #a83e36;
+  border: 3px solid #d6ac70;
+  border-radius: 8px;
+}
+
+#good, #perfect, #marker {
+  position: absolute;
+  height: 100%;
+}
+
+#good {
+  background: #d6a332;
+}
+
+#perfect {
+  background: #43965b;
+}
+
+#marker {
+  width: 5px;
+  background: white;
+  box-shadow: 0 0 8px white;
+}
+
+button {
+  background: #d18b35;
+  color: #211711;
+  border: none;
+  border-radius: 12px;
+  padding: 18px;
+  width: 100%;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+#feedback {
+  height: 35px;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+#progress {
+  font-size: 26px;
+  letter-spacing: 10px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#workshop {
+  position: relative;
+  height: 320px;
+  background: url("assets/workshop.png") center/cover;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+#freya {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 95%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+#weaponImage {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin-top: 10px;
+  filter: drop-shadow(0 0 8px #d18b35);
+}
+
+#titleArt {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+#startScreen button {
+  margin-bottom: 10px;
+}
+
+.secondaryButton {
+  background: #39291e;
+  color: #ffe5b5;
+  border: 2px solid #d6ac70;
+  font-size: 16px;
+}
+
+.version {
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+#storyImage {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+}
+
+#storyText {
+  font-size: 18px;
+  line-height: 1.5;
+  min-height: 85px;
+}
+
+#storyScreen button {
+  margin-bottom: 10px;
+}
+
+#endingImage {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+}
+
+#endingTitle {
+  color: #ffd700;
+  font-size: 26px;
+}
+
+#endingText {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.audioControls {
+  display: flex;
+  gap: 8px;
+}
+
+.audioControls button {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+
+#titleHighScore {
+  color: #ffd166;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 8px 0 12px;
+}
+
+.version {
+  margin: 4px 0;
+  text-align: center;
+}
+
+#time, #weapons, #score {
+  font-size: 28px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+#weaponImage {
+  width: 80px;
+  height: 80px;
+  margin: 6px auto 0;
+  display: block;
+}
+
+#weaponName {
+  font-size: 20px;
+  margin: 4px 0 8px;
+}
+
+#progress {
+  font-size: 20px;
+  letter-spacing: 6px;
+  margin: 6px 0 12px;
+}
+
+#marker {
+  width: 5px;
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+}
+
+#playScreen button {
+  min-height: 64px;
+  font-size: 22px;
+  font-weight: bold;
+  background: linear-gradient(
+    180deg, #f2bd60, #c88730
+  );
+  box-shadow: 0 4px 0 #80501c;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+#playScreen button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #80501c;
+}
+
+.resultStats {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.resultCard {
+  flex: 1;
+  background: #39291d;
+  border: 1px solid #8c693a;
+  border-radius: 10px;
+  padding: 12px 6px;
+}
+
+.resultCard span {
+  display: block;
+  font-size: 12px;
+  color: #d4b47e;
+}
+
+.resultCard strong {
+  display: block;
+  font-size: 30px;
+  color: #ffe5b5;
+  margin-top: 6px;
+}
+
+#newRecord {
+  color: #ffd700;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+#endScreen button {
+  margin-bottom: 8px;
+}
+
+#endingText {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+@keyframes perfectFlash {
+  50% {
+    box-shadow: 0 0 25px #ffd700;
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes missShake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes weaponGlow {
+  50% {
+    filter: drop-shadow(0 0 15px gold);
+    transform: scale(1.15);
+  }
+}
+
+.perfectFlash {
+  animation: perfectFlash 0.3s ease;
+}
+
+.missShake {
+  animation: missShake 0.25s ease;
+}
+
+.weaponGlow {
+  animation: weaponGlow 0.6s ease;
+}
+
+@keyframes timerPulse {
+  50% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+}
+
+.timerWarning {
+  animation: timerPulse 0.8s infinite;
+}
+
+/* Mobile optimization */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  #workshop {
+    height: clamp(180px, 32svh, 320px);
+    margin-top: 8px;
+  }
+
+  .stats {
+    padding: 8px;
+  }
+
+  #weaponImage {
+    width: 65px;
+    height: 65px;
+  }
+
+  #progress {
+    margin: 4px 0 8px;
+  }
+
+  #feedback {
+    margin: 8px 0;
+    height: 28px;
+    font-size: 20px;
+  }
+
+  #playScreen > p:last-child {
+    font-size: 12px;
+    margin: 8px 0;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+  }
+}
+
+@media (max-width: 480px) {
+
+  /* Gameplay screen */
+  #workshop {
+    height: clamp(180px, 44svh, 420px);
+  }
+
+  #weaponImage {
+    width: 85px;
+    height: 85px;
+  }
+
+  #meter {
+    height: 42px;
+  }
+
+  #progress {
+    margin: 8px 0 12px;
+  }
+
+  #playScreen button {
+    min-height: 72px;
+  }
+
+  /* Ending screen */
+  #endingImage {
+    max-height: 48svh;
+    object-fit: contain;
+  }
+
+  #endingTitle {
+    font-size: 23px;
+    margin: 10px 0;
+  }
+
+  #endingText {
+    font-size: 15px;
+  }
+
+  .resultStats {
+    margin: 10px 0;
+  }
+
+  #endScreen button {
+    padding: 14px;
+  }
+}
+
+.credits {
+  margin-top: 18px;
+  color: #d6ac70;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.credits strong {
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.credits p {
+  margin: 3px 0;
+}
+
+.credits {
+  padding-bottom: 20px;
+  margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+  #endingImage {
+    max-height: 45svh;
+  }
+}
+
+/* Compact layout for smaller phones */
+@media (max-width: 480px) and (max-height: 750px) {
+
+  body {
+    padding: 8px;
+  }
+
+  #workshop {
+    height: 32svh;
+  }
+
+  .stats {
+    padding: 6px;
+  }
+
+  #time, #weapons, #score {
+    font-size: 22px;
+  }
+
+  #weaponImage {
+    width: 50px;
+    height: 50px;
+  }
+
+  #weaponName {
+    font-size: 16px;
+    margin: 2px 0;
+  }
+
+  #progress {
+    margin: 4px 0;
+  }
+
+  #meter {
+    height: 30px;
+  }
+
+  #feedback {
+    height: 24px;
+    margin: 4px 0;
+    font-size: 18px;
+  }
+
+  #playScreen button {
+    min-height: 54px;
+    padding: 12px;
+  }
+
+  #titleArt, #storyImage, #endingImage {
+    max-height: 40svh;
+    object-fit: contain;
+  }
+
+  #storyText {
+    min-height: 0;
+    font-size: 15px;
+  }
+
+  .credits {
+    font-size: 10px;
+    margin-top: 8px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+<div id="game">
+
+
+
+<div id="startScreen">
+  <img id="titleArt" src="assets/title.png">
+
+  <p id="titleHighScore"></p>
+
+  <button onclick="startStory()">START GAME</button>
+
+  <button class="secondaryButton" onclick="showInstructions()">
+    HOW TO PLAY
+  </button>
+
+  <div class="audioControls">
+    <button class="secondaryButton" onclick="toggleMusic()" id="musicButton">
+      Music: ON
+    </button>
+
+    <button class="secondaryButton" onclick="toggleSFX()" id="sfxButton">
+      SFX: ON
+    </button>
+  </div>
+
+  <p class="version">Version 1.0</p>
+</div>
+
+<div id="storyScreen" hidden>
+  <img id="storyImage" src="assets/story_1.png">
+  <h2 id="storyTitle"></h2>
+  <p id="storyText"></p>
+  <button id="storyNext" onclick="nextStory()">NEXT</button>
+  <button class="secondaryButton" onclick="startGame()">
+    SKIP STORY
+  </button>
+</div>
+
+<div id="playScreen" hidden>
+
+  <div class="stats">
+    <div>Time<strong id="time">30</strong></div>
+    <div>Weapons<strong id="weapons">0</strong></div>
+    <div>Score<strong id="score">0</strong></div>
+  </div>
+
+  <div id="workshop">
+    <img id="freya" src="assets/freya_idle.png">
+  </div>
+
+  <img id="weaponImage" src="assets/dagger.png">
+  <h2 id="weaponName">Iron Dagger</h2>
+  <p id="progress">○○○</p>
+
+  <div id="meter">
+    <div id="good"></div>
+    <div id="perfect"></div>
+    <div id="marker"></div>
+  </div>
+
+  <p id="feedback">Ready!</p>
+
+  <button onclick="strike()">STRIKE!</button>
+
+  <p>Hit the green zone for a perfect strike.</p>
+</div>
+
+<div id="endScreen" hidden>
+  <img id="endingImage" src="assets/ending_bad.png">
+  <h2 id="endingTitle"></h2>
+  <p id="endingText"></p>
+
+  <div class="resultStats">
+    <div class="resultCard">
+      <span>WEAPONS FORGED</span>
+      <strong id="finalWeapons">0</strong>
+    </div>
+
+    <div class="resultCard">
+      <span>FINAL SCORE</span>
+      <strong id="finalScore">0</strong>
+    </div>
+  </div>
+
+  <p id="newRecord" hidden>🏆 NEW PERSONAL RECORD!</p>
+  <p id="highScore"></p>
+
+  <button onclick="startGame()">FORGE AGAIN</button>
+  <button class="secondaryButton" onclick="returnToTitle()">
+    RETURN TO TITLE
+  </button>
+
+  <div class="credits">
+    <div>— ✦ —</div>
+    <strong>LEGENDARY BLACKSMITH</strong>
+    <p>Created by Francis Tsui</p>
+    <p>A Project Renaissance Creation</p>
+    <p>Music: Epic Medieval by NastelBom (Pixabay)</p>
+    <p>© 2026 Francis Tsui</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+
+// Adjustable game settings
+const settings = {
+  startingTime: 30,
+  perfectBonus: 2,
+  goodBonus: 0.5,
+  missPenalty: 3,
+  strikesPerWeapon: 3,
+  goodEnding: 10,
+  legendaryEnding: 30
+};
+
+const equipment = [
+  "Iron Dagger",
+  "Knight's Sword",
+  "Battle Axe",
+  "Steel Shield",
+  "Chainmail",
+  "Longbow",
+  "Crossbow",
+  "Longsword",
+  "Plate Armour",
+  "Mace",
+  "War Hammer",
+  "Katana",
+  "Dragon Blade",
+  "Mythril Axe",
+  "Sniper Rifle",
+  "Rocket Launcher"
+];
+
+const weaponImages = [
+  "dagger.png",
+  "sword.png",
+  "axe.png",
+  "shield.png",
+  "chainmail.png",
+  "bow.png",
+  "crossbow.png",
+  "longsword.png",
+  "armour.png",
+  "mace.png",
+  "hammer.png",
+  "katana.png",
+  "dragonsword.png",
+  "mithrilaxe.png",
+  "sniper.png",
+  "rocketlauncher.png"
+];
+
+const $ = id => document.getElementById(id);
+
+let time, weapons, score, hits;
+let position, direction, lastFrame;
+let running = false;
+let lastStrike = -Infinity;
+
+function startGame() {
+
+    $("storyScreen").hidden = true;
+    
+  if (running) return;
+
+  time = settings.startingTime;
+  weapons = 0;
+  score = 0;
+  hits = 0;
+  position = 0;
+  direction = 1;
+  lastFrame = performance.now();
+  lastStrike = -Infinity;
+  running = true;
+
+  $("startScreen").hidden = true;
+  $("endScreen").hidden = true;
+  $("playScreen").hidden = false;
+  $("feedback").textContent = "Ready!";
+  $("feedback").style.color = "#ffe5b5";
+
+  updateDisplay();
+  requestAnimationFrame(gameLoop);
+}
+
+function perfectWidth() {
+  return Math.max(4, 20 - weapons * 0.5);
+}
+
+function goodWidth() {
+  return Math.max(20, 60 - weapons * 1.2);
+}
+
+function gameLoop(now) {
+  if (!running) return;
+
+  const dt = (now - lastFrame) / 1000;
+  lastFrame = now;
+
+  time -= dt;
+
+  if (time <= 0) {
+    time = 0;
+    endGame();
+    return;
+  }
+
+  const speed = Math.min(250, 75 + weapons * 5);
+
+  position += speed * direction * Math.min(dt, 0.05);
+
+  if (position >= 100) {
+    position = 100;
+    direction = -1;
+  }
+
+  if (position <= 0) {
+    position = 0;
+    direction = 1;
+  }
+
+  updateDisplay();
+  requestAnimationFrame(gameLoop);
+}
+
+let poseTimer;
+
+function showPose(pose, duration = 350) {
+  clearTimeout(poseTimer);
+
+  $("freya").src = `assets/freya_${pose}.png`;
+
+  poseTimer = setTimeout(() => {
+    $("freya").src = "assets/freya_idle.png";
+  }, duration);
+}
+
+let randomTier = 0;
+
+function strike() {
+  if (!running) return;
+
+  const now = performance.now();
+
+  // Prevent rapid button spamming
+  if (now - lastStrike < 450) return;
+  lastStrike = now;
+
+  const distance = Math.abs(position - 50);
+
+  if (distance <= perfectWidth() / 2) {
+    time += settings.perfectBonus;
+    score += 20;
+    playSound("perfect");
+    animateElement("workshop", "perfectFlash");
+    showPose("strike");
+    hits++;
+    feedback(`PERFECT! +${settings.perfectBonus}s`, "#75e59a");
+
+  } else if (distance <= goodWidth() / 2) {
+    time += settings.goodBonus;
+    score += 10;
+    playSound("strike");
+    showPose("strike");
+    hits++;
+    feedback(`GOOD! +${settings.goodBonus}s`, "#ffd166");
+
+  } else {
+    time -= settings.missPenalty;
+    showPose("miss", 500);
+    playSound("miss");
+    animateElement("workshop", "missShake");
+    feedback(`MISS! -${settings.missPenalty}s`, "#ff7777");
+  }
+
+  if (hits >= settings.strikesPerWeapon) {
+    weapons++;
+    if (weapons >= equipment.length) {
+      randomTier = Math.floor(Math.random() * equipment.length);
+    }
+    playSound("complete");
+    animateElement("weaponImage", "weaponGlow");
+    showPose("celebrate", 600);
+    hits = 0;
+  }
+
+  if (time <= 0) {
+    time = 0;
+    endGame();
+    return;
+  }
+
+  updateDisplay();
+}
+
+function feedback(message, color) {
+  $("feedback").textContent = message;
+  $("feedback").style.color = color;
+}
+
+function updateDisplay() {
+  $("time").textContent = Math.ceil(time);
+  $("time").style.color =
+    time <= 5 ? "#ff7777" :
+    time <= 10 ? "#ffd166" :
+    "#fff0d0";
+
+  // Pulsating low-time warning
+  $("time").classList.toggle(
+    "timerWarning", time <= 5
+  );
+
+
+  $("weapons").textContent = weapons;
+  $("score").textContent = score;
+
+  const tier = weapons < equipment.length
+    ? weapons
+    : randomTier;
+
+  $("weaponName").textContent = equipment[tier];
+  $("weaponImage").src = "assets/" + weaponImages[tier];
+
+  $("progress").textContent =
+    "●".repeat(hits) +
+    "○".repeat(settings.strikesPerWeapon - hits);
+
+  $("marker").style.left =
+    `calc(${position}% - 2px)`;
+
+  $("perfect").style.width = perfectWidth() + "%";
+  $("perfect").style.left =
+    (50 - perfectWidth() / 2) + "%";
+
+  $("good").style.width = goodWidth() + "%";
+  $("good").style.left =
+    (50 - goodWidth() / 2) + "%";
+}
+
+function endGame() {
+  running = false;
+  displayEnding();
+
+  $("playScreen").hidden = true;
+  $("endScreen").hidden = false;
+
+  $("finalWeapons").textContent = weapons;
+  $("finalScore").textContent = score;
+
+  let best = score;
+  let newRecord = false;
+
+  try {
+    const previousBest = Number(
+      localStorage.getItem("blacksmithBest") || 0
+    );
+
+    newRecord = score > previousBest;
+    best = Math.max(score, previousBest);
+
+    localStorage.setItem("blacksmithBest", best);
+  } catch (error) {
+    // Game remains playable without storage.
+  }
+
+  $("newRecord").hidden = !newRecord;
+  $("highScore").textContent = "High Score: " + best;
+}
+
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" && running) {
+    event.preventDefault();
+    if (!event.repeat) strike();
+  }
+});
+
+function showInstructions() {
+  alert(
+    "HOW TO PLAY\n\n" +
+    "Tap STRIKE when the marker reaches the target.\n\n" +
+    `Green: Perfect (+${settings.perfectBonus}s, 20 points)\n` +
+    `Yellow: Good (+${settings.goodBonus}s, 10 points)\n` +
+    `Red: Miss (-${settings.missPenalty}s)\n\n` +
+    "Three successful strikes complete a weapon.\n" +
+    "Forge as many weapons as possible!"
+  );
+}
+
+try {
+  $("titleHighScore").textContent =
+    "High Score: " +
+    (localStorage.getItem("blacksmithBest") || 0);
+} catch (error) {
+  $("titleHighScore").textContent = "High Score: 0";
+}
+
+const storyScenes = [
+  {
+    title: "The Peaceful Kingdom",
+    text: "For generations, the kingdom lived in peace and prosperity.",
+    image: "story_1.png"
+  },
+  {
+    title: "The Invasion",
+    text: "But one day, a monstrous army emerged from the darkness. The royal armoury was nearly empty.",
+    image: "story_2.png"
+  },
+  {
+    title: "The Last Hope",
+    text: "With time running out, the kingdom turned to its last hope — Freya, the blacksmith.",
+    image: "story_3.png"
+  }
+];
+
+let storyIndex = 0;
+
+function startStory() {
+  if (musicEnabled) {
+    bgMusic.play().catch(() => {});
+  }
+  storyIndex = 0;
+  $("startScreen").hidden = true;
+  $("storyScreen").hidden = false;
+  displayStory();
+}
+
+function displayStory() {
+  const scene = storyScenes[storyIndex];
+
+  $("storyImage").src = "assets/" + scene.image;
+  $("storyTitle").textContent = scene.title;
+  $("storyText").textContent = scene.text;
+
+  $("storyNext").textContent =
+    storyIndex === storyScenes.length - 1
+    ? "LIGHT THE FORGE"
+    : "NEXT";
+}
+
+function nextStory() {
+  storyIndex++;
+
+  if (storyIndex >= storyScenes.length) {
+    startGame();
+  } else {
+    displayStory();
+  }
+}
+
+function displayEnding() {
+  let image, title, text;
+
+  if (weapons >= settings.legendaryEnding) {
+    image = "ending_legendary.png";
+    title = "Legendary Blacksmith";
+    text = "Your extraordinary craftsmanship saved the kingdom. Your name shall live on for generations!";
+  } else if (weapons >= settings.goodEnding) {
+    image = "ending_good.png";
+    title = "Hero of the Kingdom";
+    text = "Thanks to your weapons, the royal army defeated the invasion. The kingdom celebrates your courage!";
+  } else {
+    image = "ending_bad.png";
+    title = "The Fallen Kingdom";
+    text = "The kingdom has fallen. But Freya refuses to give up. She vows to return stronger than ever.";
+  }
+
+  $("endingImage").src = "assets/" + image;
+  $("endingTitle").textContent = title;
+  $("endingText").textContent = text;
+}
+
+let audioCtx;
+
+function playSound(type) {
+  if (!sfxEnabled) return;
+  audioCtx = audioCtx || new AudioContext();
+  audioCtx.resume();
+
+  const sounds = {
+    strike: [220, 0.12, "triangle"],
+    perfect: [880, 0.18, "sine"],
+    miss: [100, 0.25, "sawtooth"],
+    complete: [1200, 0.3, "sine"]
+  };
+
+  const [freq, duration, wave] = sounds[type];
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = wave;
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001, audioCtx.currentTime + duration
+  );
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+const bgMusic = new Audio("assets/music.mp3");
+bgMusic.loop = true;
+bgMusic.volume = 0.3;
+
+let musicEnabled = true;
+let sfxEnabled = true;
+
+function toggleMusic() {
+  musicEnabled = !musicEnabled;
+
+  $("musicButton").textContent =
+    "Music: " + (musicEnabled ? "ON" : "OFF");
+
+  if (musicEnabled) {
+    bgMusic.play().catch(() => {});
+  } else {
+    bgMusic.pause();
+  }
+}
+
+function toggleSFX() {
+  sfxEnabled = !sfxEnabled;
+
+  $("sfxButton").textContent =
+  "SFX: " + (sfxEnabled ? "ON" : "OFF");
+}
+
+function returnToTitle() {
+  $("endScreen").hidden = true;
+  $("playScreen").hidden = true;
+  $("storyScreen").hidden = true;
+  $("startScreen").hidden = false;
+
+  $("titleHighScore").textContent =
+    "High Score: " +
+    (localStorage.getItem("blacksmithBest") || 0);
+}
+
+function animateElement(id, animation) {
+  const el = $(id);
+  el.classList.remove(animation);
+  void el.offsetWidth;
+  el.classList.add(animation);
+}
+
+</script>
+</body>
+</html>
